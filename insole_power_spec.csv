@@ -1,0 +1,7 @@
+parameter,value,unit,note
+battery_capacity,120,mAh,
+battery_voltage,3.7,V,
+average_power_use,1.5,mW,Sensors and a Bluetooth sync every 10 minutes
+harvester_type,piezoelectric,,Fictional numbers, made for a hiring exercise
+harvester_energy_per_step,0.8,mJ,"Usable energy per step, per insole (lab range 0.5 to 1.2)"
+harvester_storage,supercapacitor 0.47 F,,

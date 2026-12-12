@@ -1,0 +1,9 @@
+# Decision log
+
+**What I did first and why.** I started with energy per step, because it decides the answer. The example answer used mgh and got joules per step, about four orders of magnitude above the datasheet's 0.8 mJ, so I used the datasheet and not physics from first principles. Then I looked at the data before averaging. The fall on 1 October splits it into two periods (about 4,700 steps a day before, about 1,100 right after, about 2,700 now), so I used the last 30 days and not the 90-day mean. I removed the 6 not-worn days and kept the 2 short-wear days. Then I checked what a "step" is: step rate × step length ÷ gait speed is 1.00, so steps count both feet and one insole feels half. That was my most important decision, so I report both the per-insole result (1.1 J, 0.8% of use) and the simple version (2.2 J, 1.7%). Last I computed battery life (12.3 days, matching the story) and the steps needed to run on harvesting alone (about 324,000 a day).
+
+**How I tested it.** Low and high datasheet values (0.5 and 1.2 mJ), a speed-dependent model that gives zero below 0.6 m/s, and the pre-fall step level. In every case harvesting is under 3% of the load, so the conclusion does not depend on my choices.
+
+**What I left out.** Stairs and uneven ground (not in the datasheet), body weight (not in Hédi's data), regulator losses (not given), and supercapacitor charge behaviour (it only stores 2.6 J, so I treated it as a buffer). I did not extend the datasheet to running. My assumption that Bluetooth is 60% of the power is flagged, and I show 30 to 80%.
+
+**What I would do next.** Measure the real power split on an insole to check the sync idea (about 21 days instead of 12.4). Test the harvester at 0.6 to 0.8 m/s with older users, since the lab used adults of 55 to 90 kg. Confirm with eSteps how steps are counted and whether he wears one insole or two.
